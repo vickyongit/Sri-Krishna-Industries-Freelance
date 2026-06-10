@@ -80,7 +80,7 @@ function Home() {
           <div className="hero__eyebrow">
             <span className="label">Est. Precision Machining</span>
             <span className="hero__dot" />
-            <span className="label" style={{ color: '#706860' }}>Telangana, India</span>
+            <span className="label" style={{ color: '#706860' }}>Tamil Nadu, India</span>
           </div>
 
           <h1 className="hero__headline display-xl">

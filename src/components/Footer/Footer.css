@@ -1,0 +1,143 @@
+.footer {
+  background: #0D0D0D;
+  position: relative;
+  overflow: hidden;
+  padding: 5rem 0 2rem;
+  border-top: 1px solid rgba(212, 152, 42, 0.1);
+}
+
+.footer__grid-bg {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+  background-size: 60px 60px;
+  opacity: 0.5;
+}
+
+.footer__top {
+  display: grid;
+  grid-template-columns: 1.8fr 1fr 1fr 1fr;
+  gap: 3rem;
+  margin-bottom: 3rem;
+  position: relative;
+  z-index: 1;
+}
+
+.footer__logo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.footer__logo-gear {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 8px rgba(212, 152, 42, 0.3));
+  animation: footer-gear-spin 8s linear infinite;
+}
+
+@keyframes footer-gear-spin {
+  to { transform: rotate(360deg); }
+}
+
+.footer__logo-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.2rem;
+  letter-spacing: 0.08em;
+  color: #F5F0EB;
+  line-height: 1;
+}
+
+.footer__logo-sub {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.55rem;
+  letter-spacing: 0.15em;
+  color: #D4982A;
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+
+.footer__tagline {
+  font-size: 0.875rem;
+  color: #706860;
+  line-height: 1.7;
+  margin-bottom: 1.5rem;
+}
+
+.footer__whatsapp {
+  font-size: 0.7rem;
+}
+
+.footer__col-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #D4982A;
+  margin-bottom: 1.25rem;
+}
+
+.footer__link {
+  display: block;
+  font-size: 0.875rem;
+  color: #706860;
+  text-decoration: none;
+  padding: 0.3rem 0;
+  transition: color 0.2s ease, padding-left 0.2s ease;
+}
+
+.footer__link:hover {
+  color: #F5F0EB;
+  padding-left: 0.5rem;
+}
+
+.footer__link--static {
+  cursor: default;
+  pointer-events: none;
+}
+
+.footer__bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 1.5rem;
+  position: relative;
+  z-index: 1;
+}
+
+.footer__copy {
+  font-size: 0.75rem;
+  color: #504840;
+}
+
+.footer__mono {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  color: #504840;
+}
+
+@media (max-width: 900px) {
+  .footer__top {
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+  .footer__brand {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 560px) {
+  .footer__top {
+    grid-template-columns: 1fr;
+  }
+  .footer__bottom {
+    flex-direction: column;
+    gap: 0.75rem;
+    text-align: center;
+  }
+}

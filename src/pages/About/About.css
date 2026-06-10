@@ -1,0 +1,197 @@
+/* ─── SHARED PAGE HERO ──────────────────── */
+.page-hero {
+  position: relative;
+  padding: 10rem 0 6rem;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+}
+
+.page-hero__bg {
+  position: absolute;
+  inset: 0;
+}
+
+.page-hero__gear-wrap {
+  position: absolute;
+  right: -5%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: clamp(300px, 40vw, 600px);
+  height: clamp(300px, 40vw, 600px);
+  pointer-events: none;
+}
+
+.page-hero__gear {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0.06;
+  animation: hero-gear-spin 20s linear infinite;
+  filter: drop-shadow(0 0 30px rgba(212,152,42,0.2));
+}
+
+@keyframes hero-gear-spin {
+  to { transform: rotate(360deg); }
+}
+
+.page-hero__content {
+  position: relative;
+  z-index: 1;
+}
+
+/* ─── ABOUT STORY ───────────────────────── */
+.about-story__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: center;
+}
+
+.about-story__visual {
+  display: flex;
+  justify-content: center;
+}
+
+.about-story__gear-display {
+  position: relative;
+  width: 340px;
+  height: 340px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.about-story__gear-img {
+  width: 260px;
+  height: 260px;
+  object-fit: contain;
+  animation: hero-gear-spin 15s linear infinite;
+  filter: drop-shadow(0 0 30px rgba(212,152,42,0.4));
+}
+
+.about-story__gear-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid var(--border-accent);
+  animation: ring-pulse 3s ease-in-out infinite;
+}
+
+@keyframes ring-pulse {
+  0%, 100% { transform: scale(0.9); opacity: 0.3; }
+  50%       { transform: scale(1.1); opacity: 0.7; }
+}
+
+.about-story__specs {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 2rem;
+}
+
+.about-story__spec {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.about-story__spec-val {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.8rem;
+  color: var(--amber-400);
+  line-height: 1;
+}
+
+.about-story__spec-unit {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  color: var(--amber-600);
+  letter-spacing: 0.1em;
+}
+
+.about-story__spec-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.55rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* ─── VALUES ────────────────────────────── */
+.about-values {
+  position: relative;
+}
+
+.about-values__bg {
+  position: absolute;
+  inset: 0;
+  background: var(--bg-secondary);
+}
+
+.about-values__header {
+  max-width: 500px;
+  margin-bottom: 3.5rem;
+  position: relative;
+}
+
+.about-values__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  position: relative;
+}
+
+.value-card {
+  padding: 2rem;
+  background: var(--bg-primary);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  transition: border-color 0.3s ease, transform 0.3s ease;
+}
+
+.value-card:hover {
+  border-color: var(--border-accent);
+  transform: translateY(-4px);
+}
+
+.value-card__line {
+  width: 30px;
+  height: 2px;
+  background: var(--amber-500);
+  margin-bottom: 1.25rem;
+}
+
+.value-card__title {
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+  color: var(--text-primary);
+}
+
+.value-card__desc {
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+/* ─── CTA ───────────────────────────────── */
+.about-cta__inner {
+  padding: 4rem;
+  background: linear-gradient(135deg, rgba(212,152,42,0.06) 0%, transparent 60%);
+  border: 1px solid var(--border-accent);
+  border-radius: 4px;
+}
+
+/* ─── RESPONSIVE ────────────────────────── */
+@media (max-width: 900px) {
+  .about-story__grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  .about-story__visual { display: none; }
+  .about-values__grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 600px) {
+  .about-values__grid { grid-template-columns: 1fr; }
+  .about-cta__inner { padding: 2rem 1.5rem; }
+}
